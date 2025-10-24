@@ -1,0 +1,35 @@
+[project]
+name = "llm-gateway"
+version = "1.0.0"
+description = "OpenAI-Compatible API Gateway with intelligent routing for cyber security operations"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "Cyber Security Product Company"}
+]
+keywords = ["llm", "gateway", "openai", "api", "security", "routing"]
+dependencies = [
+    "litellm>=1.0.0",
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+    "pydantic>=2.0.0",
+    "python-multipart>=0.0.6",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "httpx>=0.25.0",
+]
+
+[project.scripts]
+llm-gateway = "scripts.start:main"
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["src", "examples", "tests", "scripts", "config"]

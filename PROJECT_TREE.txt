@@ -1,0 +1,78 @@
+LLM Gateway - Project Structure
+═══════════════════════════════════════
+
+llm_gateway/
+│
+├── 📄 run.py                          Master control script
+├── 📄 README.md                       Main documentation
+├── 📄 QUICKSTART.md                   Quick start guide
+├── 📄 STRUCTURE.md                    Project structure docs
+├── 📄 ORGANIZATION_SUMMARY.md         Reorganization summary
+├── 📄 PROJECT_TREE.txt               This file
+├── 📄 pyproject.toml                  Project configuration
+├── 📄 .gitignore                      Git ignore rules
+│
+├── 📁 config/                        Configuration
+│   └── models.yaml                    Model definitions
+│
+├── 📁 src/                           Source code
+│   ├── __init__.py                    Package init
+│   └── gateway_server.py              Main FastAPI app
+│
+├── 📁 examples/                      Usage examples
+│   ├── __init__.py                    Package init
+│   └── use_with_openai_client.py     OpenAI client examples
+│
+├── 📁 tests/                         Test suite
+│   ├── __init__.py                    Package init
+│   └── test_gateway_api.py           API tests
+│
+└── 📁 scripts/                       Utility scripts
+    ├── start.py                       Server startup
+    ├── run_tests.py                   Test runner
+    └── run_examples.py                Example runner
+
+
+Quick Commands:
+───────────────────────────────────────
+
+Start Server:    python run.py start
+Run Tests:       python run.py test
+Run Examples:    python run.py examples
+Help:            python run.py help
+
+
+Key Features:
+───────────────────────────────────────
+
+✓ OpenAI-Compatible API (POST /v1/chat/completions)
+✓ Intelligent Model Routing
+✓ Multiple Model Support (qwen3-8b, gpt-oss, llama3-vision)
+✓ Cyber Security Focused
+✓ Vision Capabilities
+✓ Comprehensive Documentation
+✓ Easy-to-use Scripts
+✓ Professional Organization
+
+
+Endpoints:
+───────────────────────────────────────
+
+OpenAI Compatible:
+  POST /v1/chat/completions
+  GET  /v1/models
+
+Custom:
+  POST /chat
+  POST /chat/direct
+  GET  /health
+  GET  /models
+
+Documentation:
+  GET /docs
+  GET /redoc
+
+
+Total Files: 15 (excluding venv)
+Total Directories: 5
+

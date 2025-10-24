@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  llm-gateway-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: llm-gateway-dev
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount source code for hot-reload during development
+      - ./src:/app/src
+      - ./config:/app/config
+      - ./examples:/app/examples
+      - ./tests:/app/tests
+      - ./scripts:/app/scripts
+    environment:
+      - PORT=8000
+      - PYTHONUNBUFFERED=1
+      - RELOAD=true
+    command: uvicorn src.gateway_server:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+    networks:
+      - llm-gateway-dev-network
+
+networks:
+  llm-gateway-dev-network:
+    driver: bridge
+

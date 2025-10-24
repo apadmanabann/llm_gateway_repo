@@ -1,0 +1,25 @@
+# LiteLLM Config for Cyber Security Product Company
+model_list:
+
+  # --- Primary Models for General Operations ---
+  # qwen3:8b - High performance for most operations
+  - model_name: qwen3-8b
+    litellm_params:
+      model: 'openai/qwen3:8b'
+      api_base: https://dev-ai.xxx.net/ollama/v1/chat/completions
+      api_key: "123"
+
+  # gpt-oss - Alternative for general operations
+  - model_name: gpt-oss
+    litellm_params:
+      model: 'openai/gpt-oss'
+      api_base: https://dev-ai.xxx.net/ollama/v1/chat/completions
+      api_key: "123"
+
+  # --- Vision Capabilities ---
+  # llama3.1:8b - For vision and multimodal tasks
+  - model_name: llama3-vision
+    litellm_params:
+      model: 'openai/llama3.1:8b'
+      api_base: https://dev-ai.xxx.net/ollama/v1/chat/completions
+      api_key: "123"
